@@ -1,0 +1,11 @@
+[ ] Compra abaixo de 100
+[ ] Compra de 150
+[ ] Compra acima de 200
+[ ] Cliente cadastrado
+[ ] Cliente com mais de 60 anos
+[ ] Produto indisponível
+[ ] Valor negativo
+[ ] Consultar faturamento sem vendas
+[ ] Consultar faturamento com vendas
+[ ] Opção inválida
+[ ] Encerrar sistema
