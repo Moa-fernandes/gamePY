@@ -1,175 +1,229 @@
 ﻿<!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GamePy IDE — Laboratório Vibrante</title>
+  <title>GamePy IDE — Laboratório, Quizzes &amp; SQL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="shell">
-    <header class="hero">
-      <div>
-        <span class="badge-neon">GAMEPY MERCADO • MÃO NA MASSA</span>
-        <h1>Do Cliente ao Código Real</h1>
-        <p class="lead">Entenda cada regra de negócio, altere o código você mesmo e veja o OUTPUT na hora.</p>
-      </div>
-      <div class="hud-area">
-        <div class="hud">
-          <div class="hud-box xp"><span>XP</span><strong id="hud-xp">0</strong></div>
-          <div class="hud-box cli"><span>CLIENTES</span><strong id="hud-cli">0</strong></div>
-          <div class="hud-box vnd"><span>VENDAS</span><strong id="hud-vendas">0</strong></div>
-          <div class="hud-box fat"><span>FATURAMENTO</span><strong id="hud-fat">R$ 0,00</strong></div>
-        </div>
-        <div class="hud-actions">
-          <button type="button" id="btn-zerar-tudo" class="btn-warn">Zerar XP &amp; Faturamento</button>
-          <button type="button" id="btn-encerrar-sistema" class="btn-danger">3. Encerrar Sistema</button>
-        </div>
-      </div>
+<body class="min-h-screen bg-[radial-gradient(circle_at_top,_#1e293b,_#050811_72%)] text-slate-100 antialiased">
+  <div class="mx-auto max-w-[1480px] px-3 py-4 sm:px-6 lg:px-8">
+    <header class="rounded-2xl border border-sky-400/40 bg-slate-900/90 p-4 sm:p-5 shadow-[0_0_28px_rgba(56,189,248,0.14)]">
+      <span class="inline-block rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 px-3 py-1 text-xs font-extrabold tracking-wider text-slate-950">
+        GAMEPY MERCADO • MÃO NA MASSA
+      </span>
+      <h1 class="mt-2 text-2xl sm:text-3xl font-black text-white">Do Cliente ao Código Real</h1>
+      <p class="mt-1 text-sm text-slate-300">Menu à esquerda, laboratório e quizzes no centro, placar e ações à direita.</p>
     </header>
 
-    <nav class="tabs">
-      <button type="button" class="tab active" data-tab="lab">1. Laboratório de Código &amp; Fases</button>
-      <button type="button" class="tab" data-tab="caixa">2. Criar Cliente &amp; Simular Caixa</button>
-      <button type="button" class="tab" data-tab="teorias">3. Cofre de Teorias &amp; Gerador</button>
-    </nav>
+    <div id="banner-status" class="banner info mt-4">Pronto! Teste o botão Rodar Código ou role até o final do quiz.</div>
 
-    <div id="banner-status" class="banner info">Pronto! Escolha uma etapa, edite o código e clique em Rodar Código.</div>
-
-    <main id="panel-lab" class="panel active grid-lab">
-      <aside class="card trilha">
-        <h2>Trilha de Concepção</h2>
-        <p class="muted">Siga a ordem para ver como cada decisão de negócio vira código.</p>
-        <div id="etapas-lista"></div>
+    <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12 items-start">
+      <aside class="lg:col-span-3 rounded-2xl border border-slate-700 bg-slate-900/90 p-4 lg:sticky lg:top-4">
+        <div class="text-xs font-extrabold uppercase tracking-widest text-sky-400 mb-3">Módulos</div>
+        <nav class="flex flex-row lg:flex-col gap-2 overflow-x-auto pb-1 lg:pb-0">
+          <button type="button" class="side-btn active shrink-0 lg:shrink" data-tab="lab">1. Laboratório de Código &amp; Fases</button>
+          <button type="button" class="side-btn shrink-0 lg:shrink" data-tab="caixa">2. Criar Cliente &amp; Simular Caixa</button>
+          <button type="button" class="side-btn shrink-0 lg:shrink" data-tab="sql">3. Como Conectar &amp; O Que Faz Cada SQL</button>
+          <button type="button" class="side-btn shrink-0 lg:shrink" data-tab="teorias">4. Cofre de Teorias &amp; Gerador</button>
+        </nav>
       </aside>
 
-      <section class="col-main">
-        <div class="card">
-          <div class="row-between">
-            <h2 id="etapa-titulo">Carregando...</h2>
-            <button type="button" id="btn-concluir" class="btn-ok">Concluir Etapa (+XP)</button>
-          </div>
-          <p id="etapa-explicacao" class="explicacao"></p>
-          <p id="etapa-motivo" class="motivo-box"></p>
-          <div id="etapa-passos" class="passos"></div>
-        </div>
-
-        <div class="card">
-          <div class="row-between">
-            <h3>Seu Editor Mão na Massa (Altere e Teste)</h3>
-            <div class="btn-group">
-              <button type="button" id="btn-rodar" class="btn-run">Rodar Código</button>
-              <button type="button" id="btn-reset" class="btn-ghost">Restaurar Base</button>
+      <div class="lg:col-span-6 flex flex-col gap-4 min-w-0">
+        <main id="panel-lab" class="panel flex flex-col gap-4">
+          <section class="card">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h2 class="text-xl font-bold text-white">Trilha de Concepção</h2>
+                <p class="text-xs text-slate-300">Siga a ordem para ver como cada regra de negócio vira código.</p>
+              </div>
+              <button type="button" id="btn-concluir" class="btn-ok shrink-0">Concluir Etapa (+XP)</button>
             </div>
+
+            <div id="etapas-lista" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            <h3 id="etapa-titulo" class="mt-4 text-lg font-bold text-sky-300">Carregando...</h3>
+            <p id="etapa-explicacao" class="explicacao"></p>
+            <div id="etapa-passos" class="passos"></div>
+          </section>
+
+          <section class="card">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <h3 class="text-base font-bold text-white">Seu Editor Mão na Massa</h3>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-rodar" class="btn-run">Rodar Código</button>
+                <button type="button" id="btn-reset" class="btn-ghost">Restaurar Base</button>
+              </div>
+            </div>
+            <textarea id="editor-code" rows="9" spellcheck="false"></textarea>
+            <div class="out-header"><span>OUTPUT DO CÓDIGO</span><span id="out-tag" class="tag-neutro">AGUARDANDO</span></div>
+            <pre id="output-box" class="output neutro">Clique em "Rodar Código" para ver o output aqui.</pre>
+          </section>
+
+          <section class="card border-purple-500/60">
+            <h3 class="text-lg font-bold text-white">Quiz da Trilha de Concepção (5 Perguntas-Chave)</h3>
+            <p class="text-xs text-slate-300">Responda as 5 questões e use os botões ao final para ver pontuação, onde errou ou encerrar.</p>
+
+            <div id="quiz-trilha-container" class="mt-4 flex flex-col gap-3"></div>
+
+            <div class="mt-4 pt-4 border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-pontuacao-trilha" class="btn-purple">Mostrar Pontuação &amp; Onde Errou</button>
+                <button type="button" id="btn-encerrar-trilha" class="btn-danger">Encerrar Quiz</button>
+              </div>
+              <button type="button" id="btn-limpar-quiz-trilha" class="btn-ghost">Limpar Respostas</button>
+            </div>
+
+            <div class="out-header"><span>PONTUAÇÃO E ONDE ERROU</span><span id="quiz-trilha-tag" class="tag-neutro">QUIZ</span></div>
+            <div id="quiz-trilha-resultado" class="output neutro">Responda as 5 perguntas acima e clique em "Mostrar Pontuação &amp; Onde Errou".</div>
+            <div id="quiz-trilha-revisao" class="mt-3 flex flex-col gap-2"></div>
+          </section>
+        </main>
+
+        <main id="panel-caixa" class="panel hidden grid-cols-1 md:grid-cols-2 gap-4">
+          <section class="card">
+            <h2 class="text-lg font-bold text-white">Passo 1: Criar Cliente</h2>
+            <p class="text-xs text-slate-300">Idade 60+ ganha +5% automático e fidelidade soma +5%.</p>
+            <form id="form-cliente" class="mt-3 flex flex-col gap-2.5">
+              <input id="cli-nome" placeholder="Ex.: Maria Silva" required />
+              <input id="cli-idade" type="number" min="1" max="130" placeholder="Ex.: 64" required />
+              <label class="flex items-center gap-2 text-sm text-slate-200 cursor-pointer">
+                <input type="checkbox" id="cli-fid" checked class="w-4 h-4 accent-emerald-500" />
+                Possui cadastro fidelidade (+5%)
+              </label>
+              <button type="submit" class="btn-ok">Salvar Cliente (+30 XP)</button>
+            </form>
+            <div class="out-header"><span>CLIENTES CADASTRADOS</span><span id="cli-tag" class="tag-ok">OK</span></div>
+            <div id="cli-output" class="output ok">Nenhum cliente cadastrado ainda.</div>
+          </section>
+
+          <section class="card">
+            <h2 class="text-lg font-bold text-white">Passo 2: Registrar Venda &amp; Ver Desconto</h2>
+            <p class="text-xs text-slate-300">Calcula faixa de valor + bônus e atualiza o faturamento.</p>
+            <form id="form-venda" class="mt-3 flex flex-col gap-2.5">
+              <select id="venda-cliente"></select>
+              <input id="venda-prod" placeholder="Ex.: Arroz 5kg" required />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="venda-qtd" type="number" min="1" value="2" required />
+                <input id="venda-preco" type="number" min="0.01" step="0.01" placeholder="Preço R$ (ex.: 60.00)" required />
+              </div>
+              <button type="submit" class="btn-run">Calcular e Finalizar Venda (+40 XP)</button>
+            </form>
+            <div class="out-header"><span>OUTPUT DA VENDA</span><span id="vnd-tag" class="tag-neutro">CAIXA</span></div>
+            <div id="venda-output" class="output neutro">Nenhuma venda registrada ainda.</div>
+          </section>
+        </main>
+
+        <main id="panel-sql" class="panel hidden flex flex-col gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <section class="card">
+              <h2 class="text-lg font-bold text-white">Como Conectar (Passo a Passo)</h2>
+              <p class="text-xs text-slate-300">Modo de estudo inicial: <strong>nenhuma conexão real é aberta</strong>.</p>
+
+              <div id="sql-por-que" class="explicacao"></div>
+
+              <div class="out-header"><span>PARÂMETROS DE EXEMPLO</span><span class="tag-run">ESTUDO</span></div>
+              <pre id="sql-params-box" class="output run"></pre>
+
+              <div class="out-header"><span>PASSOS PARA CONECTAR</span><span class="tag-ok">PASSO A PASSO</span></div>
+              <div id="sql-passos-box" class="passos"></div>
+            </section>
+
+            <section class="card">
+              <h2 class="text-lg font-bold text-white">O Que Quer Dizer Cada SQL &amp; Por Quê</h2>
+              <p class="text-xs text-slate-300">Clique em um comando para ver o que ele faz e por que existe.</p>
+
+              <div id="sql-comandos-lista" class="mt-3 flex flex-col gap-2"></div>
+
+              <div class="out-header"><span>SCRIPT MODELO</span><span class="tag-ok">MODELO</span></div>
+              <pre id="sql-script-modelo" class="output ok"></pre>
+
+              <div class="out-header"><span>EXPLICAÇÃO DO COMANDO</span><span id="sql-detalhe-tag" class="tag-run">DIDÁTICO</span></div>
+              <pre id="sql-detalhe-out" class="output run">Selecione um comando SQL acima.</pre>
+            </section>
           </div>
-          <p class="muted">Dica: mude valores como idade, preço, arrays ou desconto no código abaixo e clique em Rodar Código.</p>
-          <textarea id="editor-code" rows="9" spellcheck="false"></textarea>
-          <div class="out-header"><span>OUTPUT DO CÓDIGO</span><span id="out-tag" class="tag-neutro">AGUARDANDO</span></div>
-          <pre id="output-box" class="output neutro">Clique em "Rodar Código" para ver o output aqui.</pre>
+
+          <section class="card border-purple-500/60">
+            <h3 class="text-lg font-bold text-white">Quiz de Conexão &amp; SQL (5 Perguntas-Chave)</h3>
+            <p class="text-xs text-slate-300">Responda as 5 questões e use os botões ao final para ver pontuação, onde errou ou encerrar.</p>
+
+            <div id="quiz-sql-container" class="mt-4 flex flex-col gap-3"></div>
+
+            <div class="mt-4 pt-4 border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-pontuacao-sql" class="btn-purple">Mostrar Pontuação &amp; Onde Errou</button>
+                <button type="button" id="btn-encerrar-sql" class="btn-danger">Encerrar Quiz</button>
+              </div>
+              <button type="button" id="btn-limpar-quiz-sql" class="btn-ghost">Limpar Respostas</button>
+            </div>
+
+            <div class="out-header"><span>PONTUAÇÃO E ONDE ERROU</span><span id="quiz-sql-tag" class="tag-neutro">QUIZ</span></div>
+            <div id="quiz-sql-resultado" class="output neutro">Responda as 5 perguntas acima e clique em "Mostrar Pontuação &amp; Onde Errou".</div>
+            <div id="quiz-sql-revisao" class="mt-3 flex flex-col gap-2"></div>
+          </section>
+        </main>
+
+        <main id="panel-teorias" class="panel hidden grid-cols-1 md:grid-cols-2 gap-4">
+          <section class="card">
+            <h2 class="text-lg font-bold text-white">Guardar Teoria</h2>
+            <p class="text-xs text-slate-300">Salva em <code>backend/data/teorias_base.json</code>.</p>
+            <form id="form-teoria" class="mt-3 flex flex-col gap-2.5">
+              <input id="teo-titulo" placeholder="Ex.: FIFO para Produtos Perecíveis" required />
+              <input id="teo-tags" placeholder="Tags: estoque validade produto perecivel" required />
+              <textarea id="teo-conteudo" rows="3" placeholder="Explique a teoria ou regra de negócio..." required></textarea>
+              <textarea id="teo-codigo" rows="4" placeholder="Código Python ou JS de exemplo (opcional)"></textarea>
+              <button type="submit" class="btn-purple">Guardar Teoria</button>
+            </form>
+            <div class="out-header"><span>TEORIAS SALVAS NO COFRE</span><span class="tag-ok">PERSISTENTE</span></div>
+            <div id="teo-lista" class="output ok">Carregando teorias...</div>
+          </section>
+
+          <section class="card">
+            <h2 class="text-lg font-bold text-white">Ler Teorias &amp; Gerar Código</h2>
+            <p class="text-xs text-slate-300">Descreva o problema para gerar o plano e o código.</p>
+            <div class="mt-3 flex flex-col gap-2.5">
+              <input id="teo-problema" placeholder="Ex.: Evitar perda de laticínios perto da validade" />
+              <button type="button" id="btn-aplicar-teoria" class="btn-ok">Aplicar Teorias &amp; Gerar Código</button>
+            </div>
+            <div class="out-header"><span>PLANO TEÓRICO APLICADO</span><span id="teo-tag" class="tag-ok">PRONTO</span></div>
+            <pre id="teo-plano" class="output ok">Digite um problema e clique em Aplicar Teorias.</pre>
+            <div class="out-header"><span>CÓDIGO GERADO</span><span id="teo-cod-tag" class="tag-run">OUTPUT</span></div>
+            <pre id="teo-codigo-out" class="output run">// O código baseado nas teorias aparecerá aqui.</pre>
+          </section>
+        </main>
+      </div>
+
+      <aside class="lg:col-span-3 rounded-2xl border border-slate-700 bg-slate-900/90 p-4 lg:sticky lg:top-4">
+        <div class="text-xs font-extrabold uppercase tracking-widest text-sky-400 mb-3">Painel de Controle</div>
+        <div class="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
+          <div class="hud-box xp"><span>XP</span><strong id="hud-xp">0</strong></div>
+          <div class="hud-box cli"><span>CLIENTES</span><strong id="hud-cli">2</strong></div>
+          <div class="hud-box vnd"><span>VENDAS</span><strong id="hud-vendas">3</strong></div>
+          <div class="hud-box fat"><span>FATURAMENTO</span><strong id="hud-fat">R$ 891,00</strong></div>
         </div>
-      </section>
-    </main>
-
-    <main id="panel-caixa" class="panel grid-2">
-      <section class="card">
-        <h2>Passo 1: Criar Cliente</h2>
-        <p class="muted">O cliente define nome, idade (60+ ganha +5% automático) e fidelidade (+5%).</p>
-        <form id="form-cliente" class="stack">
-          <input id="cli-nome" placeholder="Ex.: Maria Silva" required />
-          <input id="cli-idade" type="number" min="1" max="130" placeholder="Ex.: 64" required />
-          <label class="check-line"><input type="checkbox" id="cli-fid" checked /> Possui cadastro fidelidade (+5%)</label>
-          <button type="submit" class="btn-ok">Salvar Cliente</button>
-        </form>
-        <div class="out-header"><span>CLIENTES CADASTRADOS</span><span id="cli-tag" class="tag-ok">OK</span></div>
-        <div id="cli-output" class="output ok">Nenhum cliente cadastrado ainda.</div>
-      </section>
-
-      <section class="card">
-        <h2>Passo 2: Registrar Venda &amp; Ver Desconto</h2>
-        <p class="muted">Aplica faixa de valor (0%, 5%, 10%) + bônus fidelidade/60+ e atualiza o faturamento.</p>
-        <form id="form-venda" class="stack">
-          <select id="venda-cliente"></select>
-          <input id="venda-prod" placeholder="Ex.: Arroz 5kg" required />
-          <div class="row-2">
-            <input id="venda-qtd" type="number" min="1" value="2" required />
-            <input id="venda-preco" type="number" min="0.01" step="0.01" placeholder="Preço R$ (ex.: 60.00)" required />
-          </div>
-          <button type="submit" class="btn-run">Calcular e Finalizar Venda</button>
-        </form>
-        <div class="out-header"><span>OUTPUT DA VENDA</span><span id="vnd-tag" class="tag-neutro">CAIXA</span></div>
-        <div id="venda-output" class="output neutro">Nenhuma venda registrada ainda.</div>
-      </section>
-    </main>
-
-    <main id="panel-teorias" class="panel grid-2">
-      <section class="card">
-        <h2>Cofre de Teorias: PDF da Avaliação &amp; Regras</h2>
-        <p class="muted">Transcreve o PDF da avaliação de estudo e guarda teorias, arrays e motivos em <code>backend/data/teorias_base.json</code>.</p>
-
-        <div class="stack">
-          <label class="muted"><strong>1. Reconhecer &amp; Transcrever PDF da Avaliação:</strong></label>
-          <input id="pdf-arquivo" type="file" accept="application/pdf,.pdf" />
-          <textarea id="pdf-texto" rows="3" placeholder="Opcional: cole trechos do PDF de avaliação aqui..."></textarea>
-          <button type="button" id="btn-ler-pdf" class="btn-run">Ler PDF, Transcrever &amp; Gerar no Cofre</button>
+        <div class="mt-4 flex flex-col gap-2">
+          <button type="button" id="btn-zerar-xp" class="btn-ghost">Zerar XP</button>
+          <button type="button" id="btn-zerar-fat" class="btn-warn">Zerar Faturamento</button>
+          <button type="button" id="btn-zerar-tudo" class="btn-warn">Zerar Tudo</button>
+          <button type="button" id="btn-encerrar-sistema" class="btn-danger">Encerrar Sistema</button>
         </div>
-
-        <hr class="divisor" />
-
-        <form id="form-teoria" class="stack">
-          <label class="muted"><strong>2. Guardar Teoria / Array com Motivo e Porquê:</strong></label>
-          <input id="teo-titulo" placeholder="Ex.: Arrays de Produtos e Vendas no Supermercado" required />
-          <input id="teo-tags" placeholder="Tags: array lista produtos valores vendas desconto" required />
-          <input id="teo-motivo" placeholder="Motivo e porquê: por que usar array/função aqui?" required />
-          <textarea id="teo-conteudo" rows="3" placeholder="Explique a regra e como os arrays/funções trabalham..." required></textarea>
-          <textarea id="teo-codigo" rows="4" placeholder="Código Python ou JS com array e função (opcional)"></textarea>
-          <button type="submit" class="btn-purple">Guardar Teoria Para Sempre</button>
-        </form>
-
-        <div class="out-header"><span>TEORIAS SALVAS NO COFRE</span><span class="tag-ok">PERSISTENTE</span></div>
-        <div id="teo-lista" class="output ok">Carregando teorias...</div>
-      </section>
-
-      <section class="card">
-        <h2>Ler Teorias, Motivos &amp; Gerar Código com Arrays</h2>
-        <p class="muted">Aplica as teorias do Cofre ao problema, explica o motivo/porquê e gera o código com arrays.</p>
-        <div class="stack">
-          <input id="teo-problema" placeholder="Ex.: Registrar venda com arrays, validar estoque, desconto 60+ e consultar faturamento" />
-          <button type="button" id="btn-aplicar-teoria" class="btn-ok">Aplicar Teorias &amp; Gerar Código com Arrays</button>
-        </div>
-
-        <div class="out-header"><span>TRANSCRIÇÃO DO PDF</span><span id="pdf-tag" class="tag-run">PDF</span></div>
-        <pre id="pdf-transcricao" class="output run">Nenhum PDF transcrito ainda nesta sessão.</pre>
-
-        <div class="out-header"><span>PLANO TEÓRICO + MOTIVOS &amp; PORQUÊS</span><span id="teo-tag" class="tag-ok">PRONTO</span></div>
-        <pre id="teo-plano" class="output ok">Digite um problema e clique em Aplicar Teorias.</pre>
-
-        <div class="out-header"><span>CÓDIGO GERADO (ARRAYS &amp; FUNÇÕES)</span><span id="teo-cod-tag" class="tag-run">OUTPUT</span></div>
-        <pre id="teo-codigo-out" class="output run">// O código baseado nas teorias e arrays aparecerá aqui.</pre>
-      </section>
-    </main>
+      </aside>
+    </div>
   </div>
 
-  <!-- JANELA INTERATIVA DE ENCERRAMENTO DO SISTEMA -->
   <div id="modal-saida" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <div class="modal-emoji">👋✨</div>
-      <h2>Que pena, já vai embora?</h2>
-      <p class="modal-sub">Quando quiser volte para aprendermos mais!</p>
+      <div class="text-3xl mb-1">👋✨</div>
+      <h2 class="text-2xl font-black text-white">Que pena, já vai embora?</h2>
+      <p class="mt-1 text-base font-semibold text-sky-300">Quando quiser volte para aprendermos mais!</p>
 
       <div class="out-header"><span>FECHAMENTO DO EXPEDIENTE</span><span class="tag-ok">ENCERRAMENTO</span></div>
       <pre id="fechamento-resumo" class="output ok"></pre>
 
-      <div class="out-header"><span>COMO O ENCERRAMENTO FUNCIONA NO CÓDIGO (PYTHON)</span><span class="tag-run">APRENDA</span></div>
-      <pre class="output run">while True:
-    opcao = exibir_menu()
-    if opcao == 3:
-        encerrar_sistema(vendas)  # Exibe total de vendas e faturamento final
-        break                     # Interrompe o loop e encerra com sucesso!</pre>
-
-      <div class="modal-actions">
+      <div class="mt-4 flex flex-wrap gap-2">
         <button type="button" id="btn-continuar-estudando" class="btn-ok">Ficar e Continuar Aprendendo</button>
-        <button type="button" id="btn-zerar-e-sair" class="btn-warn">Zerar Contadores &amp; Ficar</button>
-        <button type="button" id="btn-desligar-servidor" class="btn-danger">Encerrar Servidor Python</button>
+        <button type="button" id="btn-zerar-na-saida" class="btn-warn">Zerar Contadores</button>
+        <button type="button" id="btn-fechar-janela" class="btn-danger">Confirmar Encerramento</button>
       </div>
     </div>
   </div>
