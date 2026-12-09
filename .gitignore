@@ -1,7 +1,18 @@
-﻿__pycache__/
+﻿# Byte-compiled / cache
+__pycache__/
 *.py[cod]
+*$py.class
 *.pyc
+
+# Ambientes virtuais e dependências locais
+.venv/
+venv/
+env/
+node_modules/
+
+# IDEs, logs e sistema operacional
 .vscode/
+.idea/
 .env
 .env.*
 *.log

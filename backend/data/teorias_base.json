@@ -1,0 +1,26 @@
+[
+  {
+    "id": "supermercado-cliente-desconto",
+    "titulo": "Cliente, Faixas de Desconto e Bonus Unico (+5%)",
+    "tags": "cliente idade cadastro fidelidade 60 desconto venda array",
+    "motivo": "Evita erro manual de desconto e garante que o bonus de +5% (cadastro ou idade >= 60) seja aplicado apenas uma vez.",
+    "conteudo": "Faixas: <100 = 0%, 100..199.99 = 5%, >=200 = 10%. Bonus extra de +5% se cadastro=='sim' ou idade>=60 (aplicado 1x).",
+    "codigo": "def calcular_desconto(total, idade, cadastro):\n    if total >= 200:\n        desconto = 10\n    elif total >= 100:\n        desconto = 5\n    else:\n        desconto = 0\n    if str(cadastro).strip().lower() in ('s', 'sim', 'true', '1') or int(idade) >= 60:\n        desconto += 5\n    return desconto"
+  },
+  {
+    "id": "arrays-listas-faturamento",
+    "titulo": "Arrays (Listas) para Produtos, Valores e Vendas",
+    "tags": "array lista produtos valores vendas append len sum media",
+    "motivo": "Listas preservam cada item e cada venda individualmente, permitindo calcular quantidade com len(), total com sum() e media com seguranca.",
+    "conteudo": "Use listas paralelas (produtos e valores) na compra e a lista vendas[] no caixa. Se len(vendas) == 0, nao ha vendas registradas.",
+    "codigo": "def consultar_faturamento(vendas):\n    if len(vendas) == 0:\n        return {'status': 'sem_vendas', 'mensagem': 'Ainda nao existem vendas registradas.'}\n    total = sum(vendas)\n    qtd = len(vendas)\n    return {'quantidade_vendas': qtd, 'faturamento_total': round(total, 2), 'media_por_venda': round(total / qtd, 2)}"
+  },
+  {
+    "id": "avaliacao-pdf-python-funcoes-e-arrays-pdf-3",
+    "titulo": "Avaliacao PDF: Python_Funcoes_e_Arrays.pdf",
+    "tags": "avaliacao pdf supermercado funcoes arrays desconto faturamento",
+    "motivo": "Transcreve os requisitos da avaliacao em regras executaveis e arrays para nao perder nenhuma exigencia do enunciado.",
+    "conteudo": "Funções e arrays em Python | FUNÇÕES | desconto = 10 | FUNÇÕES | FUNÇÕES | 1. Use def e escolha um nome. | 2. Abra e feche os parênteses. | 3. Escreva dois-pontos.",
+    "codigo": "produtos = []\nvalores = []\nvendas = []\n\ndef registrar_venda(cliente, idade, cadastro, itens):\n    total_bruto = 0.0\n    for nome_prod, preco, qtd, disponivel in itens:\n        if not disponivel:\n            continue\n        if preco <= 0 or qtd <= 0:\n            raise ValueError('Preco e quantidade devem ser maiores que zero.')\n        produtos.append(nome_prod)\n        valores.append(preco * qtd)\n        total_bruto += preco * qtd\n    if total_bruto == 0:\n        return None\n    pct = 10 if total_bruto >= 200 else (5 if total_bruto >= 100 else 0)\n    if cadastro or idade >= 60:\n        pct += 5\n    valor_final = round(total_bruto * (1 - pct / 100), 2)\n    vendas.append(valor_final)\n    return {'cliente': cliente, 'original': round(total_bruto, 2), 'desconto': pct, 'final': valor_final}"
+  }
+]

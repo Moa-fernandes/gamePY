@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GamePy IDE — Laboratório Vibrante</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div>
+        <span class="badge-neon">GAMEPY MERCADO • MÃO NA MASSA</span>
+        <h1>Do Cliente ao Código Real</h1>
+        <p class="lead">Entenda cada regra de negócio, altere o código você mesmo e veja o OUTPUT na hora.</p>
+      </div>
+      <div class="hud-area">
+        <div class="hud">
+          <div class="hud-box xp"><span>XP</span><strong id="hud-xp">0</strong></div>
+          <div class="hud-box cli"><span>CLIENTES</span><strong id="hud-cli">0</strong></div>
+          <div class="hud-box vnd"><span>VENDAS</span><strong id="hud-vendas">0</strong></div>
+          <div class="hud-box fat"><span>FATURAMENTO</span><strong id="hud-fat">R$ 0,00</strong></div>
+        </div>
+        <div class="hud-actions">
+          <button type="button" id="btn-zerar-tudo" class="btn-warn">Zerar XP &amp; Faturamento</button>
+          <button type="button" id="btn-encerrar-sistema" class="btn-danger">3. Encerrar Sistema</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button type="button" class="tab active" data-tab="lab">1. Laboratório de Código &amp; Fases</button>
+      <button type="button" class="tab" data-tab="caixa">2. Criar Cliente &amp; Simular Caixa</button>
+      <button type="button" class="tab" data-tab="teorias">3. Cofre de Teorias &amp; Gerador</button>
+    </nav>
+
+    <div id="banner-status" class="banner info">Pronto! Escolha uma etapa, edite o código e clique em Rodar Código.</div>
+
+    <main id="panel-lab" class="panel active grid-lab">
+      <aside class="card trilha">
+        <h2>Trilha de Concepção</h2>
+        <p class="muted">Siga a ordem para ver como cada decisão de negócio vira código.</p>
+        <div id="etapas-lista"></div>
+      </aside>
+
+      <section class="col-main">
+        <div class="card">
+          <div class="row-between">
+            <h2 id="etapa-titulo">Carregando...</h2>
+            <button type="button" id="btn-concluir" class="btn-ok">Concluir Etapa (+XP)</button>
+          </div>
+          <p id="etapa-explicacao" class="explicacao"></p>
+          <p id="etapa-motivo" class="motivo-box"></p>
+          <div id="etapa-passos" class="passos"></div>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <h3>Seu Editor Mão na Massa (Altere e Teste)</h3>
+            <div class="btn-group">
+              <button type="button" id="btn-rodar" class="btn-run">Rodar Código</button>
+              <button type="button" id="btn-reset" class="btn-ghost">Restaurar Base</button>
+            </div>
+          </div>
+          <p class="muted">Dica: mude valores como idade, preço, arrays ou desconto no código abaixo e clique em Rodar Código.</p>
+          <textarea id="editor-code" rows="9" spellcheck="false"></textarea>
+          <div class="out-header"><span>OUTPUT DO CÓDIGO</span><span id="out-tag" class="tag-neutro">AGUARDANDO</span></div>
+          <pre id="output-box" class="output neutro">Clique em "Rodar Código" para ver o output aqui.</pre>
+        </div>
+      </section>
+    </main>
+
+    <main id="panel-caixa" class="panel grid-2">
+      <section class="card">
+        <h2>Passo 1: Criar Cliente</h2>
+        <p class="muted">O cliente define nome, idade (60+ ganha +5% automático) e fidelidade (+5%).</p>
+        <form id="form-cliente" class="stack">
+          <input id="cli-nome" placeholder="Ex.: Maria Silva" required />
+          <input id="cli-idade" type="number" min="1" max="130" placeholder="Ex.: 64" required />
+          <label class="check-line"><input type="checkbox" id="cli-fid" checked /> Possui cadastro fidelidade (+5%)</label>
+          <button type="submit" class="btn-ok">Salvar Cliente</button>
+        </form>
+        <div class="out-header"><span>CLIENTES CADASTRADOS</span><span id="cli-tag" class="tag-ok">OK</span></div>
+        <div id="cli-output" class="output ok">Nenhum cliente cadastrado ainda.</div>
+      </section>
+
+      <section class="card">
+        <h2>Passo 2: Registrar Venda &amp; Ver Desconto</h2>
+        <p class="muted">Aplica faixa de valor (0%, 5%, 10%) + bônus fidelidade/60+ e atualiza o faturamento.</p>
+        <form id="form-venda" class="stack">
+          <select id="venda-cliente"></select>
+          <input id="venda-prod" placeholder="Ex.: Arroz 5kg" required />
+          <div class="row-2">
+            <input id="venda-qtd" type="number" min="1" value="2" required />
+            <input id="venda-preco" type="number" min="0.01" step="0.01" placeholder="Preço R$ (ex.: 60.00)" required />
+          </div>
+          <button type="submit" class="btn-run">Calcular e Finalizar Venda</button>
+        </form>
+        <div class="out-header"><span>OUTPUT DA VENDA</span><span id="vnd-tag" class="tag-neutro">CAIXA</span></div>
+        <div id="venda-output" class="output neutro">Nenhuma venda registrada ainda.</div>
+      </section>
+    </main>
+
+    <main id="panel-teorias" class="panel grid-2">
+      <section class="card">
+        <h2>Cofre de Teorias: PDF da Avaliação &amp; Regras</h2>
+        <p class="muted">Transcreve o PDF da avaliação de estudo e guarda teorias, arrays e motivos em <code>backend/data/teorias_base.json</code>.</p>
+
+        <div class="stack">
+          <label class="muted"><strong>1. Reconhecer &amp; Transcrever PDF da Avaliação:</strong></label>
+          <input id="pdf-arquivo" type="file" accept="application/pdf,.pdf" />
+          <textarea id="pdf-texto" rows="3" placeholder="Opcional: cole trechos do PDF de avaliação aqui..."></textarea>
+          <button type="button" id="btn-ler-pdf" class="btn-run">Ler PDF, Transcrever &amp; Gerar no Cofre</button>
+        </div>
+
+        <hr class="divisor" />
+
+        <form id="form-teoria" class="stack">
+          <label class="muted"><strong>2. Guardar Teoria / Array com Motivo e Porquê:</strong></label>
+          <input id="teo-titulo" placeholder="Ex.: Arrays de Produtos e Vendas no Supermercado" required />
+          <input id="teo-tags" placeholder="Tags: array lista produtos valores vendas desconto" required />
+          <input id="teo-motivo" placeholder="Motivo e porquê: por que usar array/função aqui?" required />
+          <textarea id="teo-conteudo" rows="3" placeholder="Explique a regra e como os arrays/funções trabalham..." required></textarea>
+          <textarea id="teo-codigo" rows="4" placeholder="Código Python ou JS com array e função (opcional)"></textarea>
+          <button type="submit" class="btn-purple">Guardar Teoria Para Sempre</button>
+        </form>
+
+        <div class="out-header"><span>TEORIAS SALVAS NO COFRE</span><span class="tag-ok">PERSISTENTE</span></div>
+        <div id="teo-lista" class="output ok">Carregando teorias...</div>
+      </section>
+
+      <section class="card">
+        <h2>Ler Teorias, Motivos &amp; Gerar Código com Arrays</h2>
+        <p class="muted">Aplica as teorias do Cofre ao problema, explica o motivo/porquê e gera o código com arrays.</p>
+        <div class="stack">
+          <input id="teo-problema" placeholder="Ex.: Registrar venda com arrays, validar estoque, desconto 60+ e consultar faturamento" />
+          <button type="button" id="btn-aplicar-teoria" class="btn-ok">Aplicar Teorias &amp; Gerar Código com Arrays</button>
+        </div>
+
+        <div class="out-header"><span>TRANSCRIÇÃO DO PDF</span><span id="pdf-tag" class="tag-run">PDF</span></div>
+        <pre id="pdf-transcricao" class="output run">Nenhum PDF transcrito ainda nesta sessão.</pre>
+
+        <div class="out-header"><span>PLANO TEÓRICO + MOTIVOS &amp; PORQUÊS</span><span id="teo-tag" class="tag-ok">PRONTO</span></div>
+        <pre id="teo-plano" class="output ok">Digite um problema e clique em Aplicar Teorias.</pre>
+
+        <div class="out-header"><span>CÓDIGO GERADO (ARRAYS &amp; FUNÇÕES)</span><span id="teo-cod-tag" class="tag-run">OUTPUT</span></div>
+        <pre id="teo-codigo-out" class="output run">// O código baseado nas teorias e arrays aparecerá aqui.</pre>
+      </section>
+    </main>
+  </div>
+
+  <!-- JANELA INTERATIVA DE ENCERRAMENTO DO SISTEMA -->
+  <div id="modal-saida" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-emoji">👋✨</div>
+      <h2>Que pena, já vai embora?</h2>
+      <p class="modal-sub">Quando quiser volte para aprendermos mais!</p>
+
+      <div class="out-header"><span>FECHAMENTO DO EXPEDIENTE</span><span class="tag-ok">ENCERRAMENTO</span></div>
+      <pre id="fechamento-resumo" class="output ok"></pre>
+
+      <div class="out-header"><span>COMO O ENCERRAMENTO FUNCIONA NO CÓDIGO (PYTHON)</span><span class="tag-run">APRENDA</span></div>
+      <pre class="output run">while True:
+    opcao = exibir_menu()
+    if opcao == 3:
+        encerrar_sistema(vendas)  # Exibe total de vendas e faturamento final
+        break                     # Interrompe o loop e encerra com sucesso!</pre>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-continuar-estudando" class="btn-ok">Ficar e Continuar Aprendendo</button>
+        <button type="button" id="btn-zerar-e-sair" class="btn-warn">Zerar Contadores &amp; Ficar</button>
+        <button type="button" id="btn-desligar-servidor" class="btn-danger">Encerrar Servidor Python</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

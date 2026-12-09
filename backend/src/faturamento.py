@@ -1,30 +1,9 @@
-def consultar_faturamento(
-        quantidade_vendas,
-        faturamento_total):
-
-    print()
-    print('=' * 40)
-    print('FATURAMENTO DO DIA')
-    print('=' * 40)
-
-    if quantidade_vendas == 0:
-
-        print('Nenhuma venda registrada.')
-
-    else:
-
-        media = faturamento_total / quantidade_vendas
-
-        print(
-            f'Quantidade de vendas: {quantidade_vendas}'
-        )
-
-        print(
-            f'Faturamento total: R$ {faturamento_total:.2f}'
-        )
-
-        print(
-            f'Média por venda: R$ {media:.2f}'
-        )
-
-    print('=' * 40)
+def resumo_faturamento(quantidade_vendas, faturamento_total):
+    qtd = int(quantidade_vendas)
+    total = float(faturamento_total)
+    media = (total / qtd) if qtd > 0 else 0.0
+    return {
+        "quantidade_vendas": qtd,
+        "faturamento_total": round(total, 2),
+        "media_por_venda": round(media, 2),
+    }
